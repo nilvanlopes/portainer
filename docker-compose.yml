@@ -3,7 +3,7 @@ services:
     environment:
       # Single-node Swarm only; avoids DNS/healthcheck startup dependency.
       AGENT_CLUSTER_ADDR: localhost
-    image: portainer/agent:lts@sha256:6e6d2d5d8967da5b4d45eab32b7268af170395395d753d3f34ecb4d6ca5bd388
+    image: portainer/agent:lts@sha256:481254e877ca278b8d6e4ffd37e352ee221fbf712dfb4635edf93c6378ae8c35
     # Requires the host busybox-static binary on every node running this service.
     healthcheck:
       test: ["CMD", "/busybox", "sh", "-c", "exec /busybox nc -w 3 127.0.0.1 9001 </dev/null"]
@@ -29,7 +29,7 @@ services:
       - ALL
 
   portainer:
-    image: portainer/portainer-ce:lts@sha256:3609c307943bca8e5c492f69ddd6965df177208b50678a4cff28391c8dd4e96e
+    image: portainer/portainer-ce:lts@sha256:18616fff2998f8ca0e8ebe7f028658ae1682859cf43f212f81a849c1093ad639
     # Requires the host busybox-static binary on every node running this service.
     healthcheck:
       test: ["CMD", "/busybox", "wget", "-q", "-O", "/dev/null", "-T", "4", "http://127.0.0.1:9000/api/status"]
